@@ -11,7 +11,13 @@ public class Semana09_Rehashing0 {
     // TODO(alumno): retornar una potencia de dos estrictamente mayor que size.
     // La capacidad mínima debe ser 2.
     static int capacityFor(int size) {
-        throw new UnsupportedOperationException("TODO: implementar el método capacityFor");
+        if( size < 0 || size >= (1 << 30 ))
+            throw new IllegalArgumentException();
+        int capacity = 2;
+        while( capacity <= size)
+            capacity *= 2;
+        return capacity;
+        //throw new UnsupportedOperationException("TODO: implementar el método capacityFor");
     }
 
     static boolean shouldGrow(int size, int capacity) {
