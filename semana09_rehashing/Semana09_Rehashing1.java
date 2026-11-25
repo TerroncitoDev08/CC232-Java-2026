@@ -51,13 +51,32 @@ public class Semana09_Rehashing1 {
         // TODO(alumno): recorrer con Iterator el bucket de x, eliminar la
         // coincidencia, decrementar n y retornar el objeto almacenado.
         T remove(T x) {
-            throw new UnsupportedOperationException("TODO: implementar el método remove");
+            Iterator<T> it = t[hash(x)].iterator();
+            while(it.hasNext()){
+                T y = it.next();
+                if(y.equals(x))
+                    it.remove(); n--; return y;
+            }
+            return null;
+            ///throw new UnsupportedOperationException("TODO: implementar el método remove");
         }
 
         // TODO(alumno): elegir d con 2^d > n, crear nuevos buckets y reinsertar
         // todos los elementos sin perder ni duplicar el contador n.
         private void resize() {
-            throw new UnsupportedOperationException("TODO: implementar el método resize");
+            if( n >= (1 << 30))
+                throw new IllegalStateException();
+            int newD = 1;
+            while((1L << newD) <= n) newD++;
+            List<T>[] newer = allocateTable( 1 << newD);
+            for(List<T> chain : t)
+                for(T x : chain){
+                    int j = (z*x.hashCode()) >>> (W - newD);
+                    newer[j].add(x);
+                }
+            d = newD;
+            t = newer;
+            //throw new UnsupportedOperationException("TODO: implementar el método resize");
         }
 
         void printBuckets() {
