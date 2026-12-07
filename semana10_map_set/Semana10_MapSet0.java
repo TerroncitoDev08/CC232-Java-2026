@@ -9,7 +9,15 @@ public class Semana10_MapSet0 {
     // TODO(alumno): contar cuántas veces aparece cada palabra.
     // LinkedHashMap conserva el orden de la primera aparición para una salida determinista.
     static Map<String, Integer> frequencies(String[] words) {
-        throw new UnsupportedOperationException("TODO: implementar el método frequencies");
+        Map<String, Integer> result = new LinkedHashMap<>();
+        for(String word : words){
+            Integer count = result.get(word);
+            if(count == null) result.put( word, 1);
+            else result.put( word, count +1);
+        }
+
+        return result;
+        //throw new UnsupportedOperationException("TODO: implementar el método frequencies");
     }
 
     static String mostFrequent(Map<String, Integer> frequencies) {
